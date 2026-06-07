@@ -1,0 +1,25 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<h2>Books</h2>
+
+{% for book in books %}
+<div>
+    <h3>
+        <a href="{% url 'book_detail' book.id %}">
+            {{ book.title }}
+        </a>
+    </h3>
+
+    <p>Author: {{ book.author }}</p>
+    <p>₹{{ book.price }}</p>
+</div>
+
+<hr>
+
+{% empty %}
+<p>No books available.</p>
+{% endfor %}
+
+{% endblock %}
